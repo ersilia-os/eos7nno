@@ -5,7 +5,7 @@
   "subtask": "Activity prediction",
   "ml_task": "classification",
   "status": "extracted",
-  "caveat": "Each output averages 64 random forests, each trained on all rows of the smaller class and an equal-size sample of the larger one. Compounds that are both substrate and inhibitor were left out of the inhibitor set.",
+  "caveat": "Each output averages 64 random forests. Each forest is trained on a balanced sample drawn with replacement, so it misses about 37% of the smaller class; together they cover the file. Compounds that are both substrate and inhibitor were left out of the inhibitor set.",
   "licence_note": "The paper says it is a work of the U.S. Government, not protected by U.S. copyright. CC0 is kept from the October record.",
   "label_origin": "measured",
   "negatives": "measured",
@@ -19,7 +19,7 @@
       "n_rows": 3187,
       "n_positives": 367,
       "label_type": "binary",
-      "label_rule": "1 = CYP2D6 inhibitor, AC50 < 10 uM; 0 = not",
+      "label_rule": "1 = CYP2D6 inhibitor (AC50 < 10 uM) and not a substrate; 0 = AC50 of 10 uM or more, substrate or not",
       "n_excluded": 490,
       "n_dropped": 625,
       "n_unparseable_smiles": 2,
@@ -28,8 +28,9 @@
       "data_license": "CC0-1.0",
       "data_license_source": "https://doi.org/10.1124/dmd.120.000320",
       "data_license_basis": "paper-license",
-      "evidence": "tree root nodes of model_0 hold 2,636 and 734 rows, exactly twice the smaller class of the stored files, so no minority row was held out",
-      "note": "3,187 labelled of 4,302 released (367 inhibitors). 1 = AC50 < 10 uM. 625 subs/inhib compounds excluded, as the authors excluded them. Matches Table 4; 2 SMILES unparseable by RDKit (kept)"
+      "evidence": "tree root nodes of model_0 hold 2,636 and 734 rows, exactly twice the smaller class of the stored files. The paper's Methods describe the draw with replacement.",
+      "note": "3,187 labelled of 4,302 released (367 inhibitors). 1 = AC50 < 10 uM. 625 subs/inhib compounds excluded, as the authors excluded them. Matches Table 4; 2 SMILES unparseable by RDKit (kept)",
+      "confidence": "high"
     },
     {
       "name": "cyp2d6_subs",
@@ -47,8 +48,9 @@
       "data_license": "CC0-1.0",
       "data_license_source": "https://doi.org/10.1124/dmd.120.000320",
       "data_license_basis": "paper-license",
-      "evidence": "tree root nodes of model_0 hold 2,636 and 734 rows, exactly twice the smaller class of the stored files, so no minority row was held out",
-      "note": "3,946 labelled of 4,302 released (1,318 substrates). 1 = high clearance (supersome half-life <= 30 min). Counts reproduce the paper's Table 4; 2 SMILES unparseable by RDKit (kept)"
+      "evidence": "tree root nodes of model_0 hold 2,636 and 734 rows, exactly twice the smaller class of the stored files. The paper's Methods describe the draw with replacement.",
+      "note": "3,946 labelled of 4,302 released (1,318 substrates). 1 = high clearance (supersome half-life <= 30 min). Counts reproduce the paper's Table 4; 2 SMILES unparseable by RDKit (kept)",
+      "confidence": "high"
     }
   ],
   "migration": {
